@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teste Vocacional - Ciência da Computação</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="color-scheme" content="light dark">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header>
         <div class="container">
             <h1>Teste Vocacional de Ciência da Computação</h1>
@@ -19,6 +20,7 @@
         </div>
     </header>
 
+    <main id="conteudo">
     <!-- Introdução -->
     <section id="intro" class="section">
         <div class="container">
@@ -37,106 +39,98 @@
                         <strong>Em 5-10 minutos</strong>, você receberá recomendações personalizadas de:
                     </p>
                     <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Áreas da TI que combinam com seu perfil</li>
-                        <li><i class="fas fa-check"></i> Tecnologias atualizadas para começar a estudar</li>
-                        <li><i class="fas fa-check"></i> Recursos gratuitos para aprendizado</li>
-                        <li><i class="fas fa-check"></i> Projetos práticos para iniciantes</li>
+                        <li>Áreas da TI que combinam com seu perfil</li>
+                        <li>Tecnologias atualizadas para começar a estudar</li>
+                        <li>Recursos gratuitos para aprendizado</li>
+                        <li>Projetos práticos para iniciantes</li>
                     </ul>
                     <div class="additional-resources">
                         <p><strong>Recursos Complementares:</strong></p>
-                        <p><a href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/" target="_blank"><i class="fas fa-book"></i> Guia Financeiro e Ético para Carreiras em Computação</a> - Saiba mais sobre salários, oportunidades de carreira e considerações éticas em cada área.</p>
+                        <p><a href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/" target="_blank">Guia Financeiro e Ético para Carreiras em Computação</a> - Saiba mais sobre salários, oportunidades de carreira e considerações éticas em cada área.</p>
                     </div>
                 </div>
                 <div class="intro-image">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
-                      <!-- Fundo com gradiente -->
-                      <defs>
-                        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="#EEF2FF" />
-                          <stop offset="100%" stop-color="#E0E7FF" />
-                        </linearGradient>
-                      </defs>
-                      <rect width="500" height="400" fill="url(#bgGradient)" rx="20" ry="20" />
+                    <svg class="mapa" xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400" role="img" aria-labelledby="mapa-titulo">
+                      <title id="mapa-titulo">Caminhos na Ciência da Computação</title>
+                      <rect class="folha" x="1" y="1" width="498" height="398" rx="6" />
+                      <text class="titulo" x="250" y="34" text-anchor="middle">Caminhos na Ciência da Computação</text>
 
-                      <!-- Título da ilustração -->
-                      <text x="250" y="50" font-family="Poppins, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1E40AF">Caminhos na Ciência da Computação</text>
+                      <g class="trilhas">
+                        <path d="M300 180 Q 350 180, 380 120" />
+                        <path d="M300 165 Q 360 165, 400 70" />
+                        <path d="M300 195 Q 350 195, 380 250" />
+                        <path d="M200 180 Q 150 180, 120 120" />
+                        <path d="M200 165 Q 140 165, 100 70" />
+                        <path d="M200 195 Q 150 195, 120 250" />
+                        <path class="fina" d="M398 120 Q 430 125, 437 143" />
+                        <path class="fina" d="M396 250 Q 430 248, 438 239" />
+                        <path class="fina" d="M398 255 Q 410 200, 407 192" />
+                        <path class="fina" d="M100 70 Q 55 95, 50 135" />
+                      </g>
 
-                      <!-- Elemento central - Computador/Base -->
-                      <rect x="200" y="140" width="100" height="80" rx="5" ry="5" fill="#3B82F6" />
-                      <rect x="190" y="220" width="120" height="10" rx="2" ry="2" fill="#1E40AF" />
-                      <rect x="220" y="230" width="60" height="5" rx="1" ry="1" fill="#1E40AF" />
-                      
-                      <!-- Tela do computador com símbolo de código -->
-                      <rect x="210" y="150" width="80" height="60" rx="2" ry="2" fill="#DBEAFE" />
-                      <text x="250" y="185" font-family="'Roboto Mono', monospace" font-size="18" text-anchor="middle" fill="#1E40AF">&lt;/&gt;</text>
+                      <rect class="base" x="200" y="140" width="100" height="80" rx="4" />
+                      <rect class="base" x="190" y="220" width="120" height="10" rx="2" />
+                      <rect class="base" x="220" y="230" width="60" height="5" rx="1" />
+                      <rect class="tela" x="210" y="150" width="80" height="60" rx="2" />
+                      <text class="codigo" x="250" y="187" text-anchor="middle">&lt;/&gt;</text>
 
-                      <!-- Caminhos -->
-                      <!-- Desenvolvimento -->
-                      <path d="M300 180 Q 350 180, 380 120" stroke="#3B82F6" stroke-width="3" fill="none" />
-                      <circle cx="380" cy="120" r="20" fill="#3B82F6" />
-                      <text x="380" y="125" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">&lt;/&gt;</text>
-                      <text x="380" y="155" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">Desenvolvimento</text>
+                      <g class="no">
+                        <circle cx="380" cy="120" r="20" />
+                        <text class="sigla" x="380" y="125" text-anchor="middle">&lt;/&gt;</text>
+                        <text x="380" y="155" text-anchor="middle">Desenvolvimento</text>
+                      </g>
+                      <g class="no">
+                        <circle cx="400" cy="70" r="20" />
+                        <text class="sigla" x="400" y="75" text-anchor="middle">AI</text>
+                        <text x="428" y="75" text-anchor="start">IA</text>
+                      </g>
+                      <g class="no cheio">
+                        <circle cx="380" cy="250" r="20" />
+                        <text x="380" y="285" text-anchor="middle">Segurança</text>
+                      </g>
+                      <g class="no">
+                        <circle cx="120" cy="120" r="20" />
+                        <text class="sigla" x="120" y="125" text-anchor="middle">DB</text>
+                        <text x="120" y="155" text-anchor="middle">Dados</text>
+                      </g>
+                      <g class="no cheio">
+                        <circle cx="100" cy="70" r="20" />
+                        <text x="72" y="75" text-anchor="end">Redes</text>
+                      </g>
+                      <g class="no cheio">
+                        <circle cx="120" cy="250" r="20" />
+                        <text x="120" y="285" text-anchor="middle">Engenharia</text>
+                      </g>
 
-                      <!-- Inteligência Artificial -->
-                      <path d="M300 165 Q 360 165, 400 70" stroke="#8B5CF6" stroke-width="3" fill="none" />
-                      <circle cx="400" cy="70" r="20" fill="#8B5CF6" />
-                      <text x="400" y="75" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">AI</text>
-                      <text x="400" y="105" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">IA</text>
+                      <g class="no menor">
+                        <circle cx="450" cy="150" r="9" />
+                        <text x="450" y="176" text-anchor="middle">Análise</text>
+                      </g>
+                      <g class="no menor">
+                        <circle cx="420" cy="190" r="9" />
+                        <text x="420" y="216" text-anchor="middle">UX/UI</text>
+                      </g>
+                      <g class="no menor">
+                        <circle cx="450" cy="230" r="9" />
+                        <text x="450" y="256" text-anchor="middle">DevOps</text>
+                      </g>
+                      <g class="no menor">
+                        <circle cx="50" cy="150" r="9" />
+                        <text x="50" y="176" text-anchor="middle">Cloud</text>
+                      </g>
 
-                      <!-- Segurança -->
-                      <path d="M300 195 Q 350 195, 380 250" stroke="#EF4444" stroke-width="3" fill="none" />
-                      <circle cx="380" cy="250" r="20" fill="#EF4444" />
-                      <text x="380" y="255" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">🔒</text>
-                      <text x="380" y="285" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">Segurança</text>
-
-                      <!-- Dados -->
-                      <path d="M200 180 Q 150 180, 120 120" stroke="#10B981" stroke-width="3" fill="none" />
-                      <circle cx="120" cy="120" r="20" fill="#10B981" />
-                      <text x="120" y="125" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">DB</text>
-                      <text x="120" y="155" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">Dados</text>
-
-                      <!-- Redes -->
-                      <path d="M200 165 Q 140 165, 100 70" stroke="#F59E0B" stroke-width="3" fill="none" />
-                      <circle cx="100" cy="70" r="20" fill="#F59E0B" />
-                      <text x="100" y="75" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">🔄</text>
-                      <text x="100" y="105" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">Redes</text>
-
-                      <!-- Engenharia -->
-                      <path d="M200 195 Q 150 195, 120 250" stroke="#6366F1" stroke-width="3" fill="none" />
-                      <circle cx="120" cy="250" r="20" fill="#6366F1" />
-                      <text x="120" y="255" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="white">⚙️</text>
-                      <text x="120" y="285" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle" fill="#1F2937">Engenharia</text>
-
-                      <!-- Círculos menores para outras áreas -->
-                      <circle cx="450" cy="150" r="15" fill="#EC4899" />
-                      <text x="450" y="154" font-family="Poppins, sans-serif" font-size="9" text-anchor="middle" fill="white">📊</text>
-                      <text x="450" y="180" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" fill="#1F2937">Análise</text>
-
-                      <circle cx="420" cy="190" r="15" fill="#14B8A6" />
-                      <text x="420" y="194" font-family="Poppins, sans-serif" font-size="9" text-anchor="middle" fill="white">🎨</text>
-                      <text x="420" y="220" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" fill="#1F2937">UX/UI</text>
-
-                      <circle cx="450" cy="230" r="15" fill="#F97316" />
-                      <text x="450" y="234" font-family="Poppins, sans-serif" font-size="9" text-anchor="middle" fill="white">🔄</text>
-                      <text x="450" y="260" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" fill="#1F2937">DevOps</text>
-
-                      <circle cx="50" cy="150" r="15" fill="#0EA5E9" />
-                      <text x="50" y="154" font-family="Poppins, sans-serif" font-size="9" text-anchor="middle" fill="white">☁️</text>
-                      <text x="50" y="180" font-family="Poppins, sans-serif" font-size="10" text-anchor="middle" fill="#1F2937">Cloud</text>
-
-                      <!-- Texto informativo -->
-                      <text x="250" y="330" font-family="Poppins, sans-serif" font-size="14" text-anchor="middle" fill="#1F2937">Descubra seu caminho na área de tecnologia</text>
-                      <text x="250" y="355" font-family="Poppins, sans-serif" font-size="14" text-anchor="middle" fill="#1F2937">com base no seu perfil e habilidades</text>
+                      <text class="nota" x="250" y="330" text-anchor="middle">Descubra seu caminho na área de tecnologia</text>
+                      <text class="nota" x="250" y="355" text-anchor="middle">com base no seu perfil e habilidades</text>
                     </svg>
                 </div>
             </div>
 
             <div class="action-buttons">
                 <button id="start-test" class="btn btn-primary">
-                    <i class="fas fa-play"></i> Iniciar Teste Vocacional
+                    Iniciar Teste Vocacional
                 </button>
                 <button id="show-areas" class="btn btn-secondary">
-                    <i class="fas fa-map"></i> Ver Áreas da Computação
+                    Ver Áreas da Computação
                 </button>
             </div>
         </div>
@@ -151,93 +145,63 @@
             </p>
 
             <div class="areas-grid">
-                <div class="area-card" data-area="dev">
-                    <div class="area-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Desenvolvimento de Software</h3>
+                <article class="area-card" data-area="dev">
+                    <h3><button type="button" class="area-abrir">Desenvolvimento de Software</button></h3>
                     <p>Criação de aplicativos, sites e sistemas. É o "coração" da programação.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="ai">
-                    <div class="area-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Inteligência Artificial</h3>
+                <article class="area-card" data-area="ai">
+                    <h3><button type="button" class="area-abrir">Inteligência Artificial</button></h3>
                     <p>Criação de sistemas que simulam inteligência humana e aprendem com dados.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="security">
-                    <div class="area-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Cibersegurança</h3>
+                <article class="area-card" data-area="security">
+                    <h3><button type="button" class="area-abrir">Cibersegurança</button></h3>
                     <p>Proteção de sistemas, redes e dados contra ameaças digitais.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="data">
-                    <div class="area-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>Banco de Dados</h3>
+                <article class="area-card" data-area="data">
+                    <h3><button type="button" class="area-abrir">Banco de Dados</button></h3>
                     <p>Organização, armazenamento e recuperação eficiente de informações.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="networks">
-                    <div class="area-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h3>Redes de Computadores</h3>
+                <article class="area-card" data-area="networks">
+                    <h3><button type="button" class="area-abrir">Redes de Computadores</button></h3>
                     <p>Infraestrutura que permite a comunicação entre dispositivos e sistemas.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="engineering">
-                    <div class="area-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>Engenharia de Software</h3>
+                <article class="area-card" data-area="engineering">
+                    <h3><button type="button" class="area-abrir">Engenharia de Software</button></h3>
                     <p>Planejamento e arquitetura de sistemas complexos com qualidade.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="datascience">
-                    <div class="area-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3>Análise de Dados</h3>
+                <article class="area-card" data-area="datascience">
+                    <h3><button type="button" class="area-abrir">Análise de Dados</button></h3>
                     <p>Extração de insights e padrões a partir de grandes volumes de dados.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="ux">
-                    <div class="area-icon">
-                        <i class="fas fa-pencil-ruler"></i>
-                    </div>
-                    <h3>UX/UI Design</h3>
+                <article class="area-card" data-area="ux">
+                    <h3><button type="button" class="area-abrir">UX/UI Design</button></h3>
                     <p>Design de interfaces e experiências que tornam a tecnologia acessível e agradável.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="devops">
-                    <div class="area-icon">
-                        <i class="fas fa-sync-alt"></i>
-                    </div>
-                    <h3>DevOps</h3>
+                <article class="area-card" data-area="devops">
+                    <h3><button type="button" class="area-abrir">DevOps</button></h3>
                     <p>Integração entre desenvolvimento e operações para entregas rápidas e confiáveis.</p>
-                </div>
+                </article>
                 
-                <div class="area-card" data-area="cloud">
-                    <div class="area-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>Computação em Nuvem</h3>
+                <article class="area-card" data-area="cloud">
+                    <h3><button type="button" class="area-abrir">Computação em Nuvem</button></h3>
                     <p>Implementação e gerenciamento de serviços baseados em nuvem.</p>
-                </div>
+                </article>
             </div>
 
             <div class="action-buttons">
                 <button id="back-to-intro" class="btn btn-secondary">
-                    <i class="fas fa-arrow-left"></i> Voltar
+                    Voltar
                 </button>
                 <button id="start-from-areas" class="btn btn-primary">
-                    <i class="fas fa-play"></i> Fazer o Teste
+                    Fazer o Teste
                 </button>
             </div>
         </div>
@@ -247,10 +211,10 @@
     <section id="test" class="section hidden">
         <div class="container">
             <div class="progress-bar-container">
-                <div class="progress-bar">
+                <div class="progress-bar" aria-hidden="true">
                     <div id="progress-fill"></div>
                 </div>
-                <p id="question-counter">Pergunta 1 de 30</p>
+                <p id="question-counter" aria-live="polite">Pergunta 1 de 30</p>
             </div>
 
             <div id="question-container">
@@ -259,10 +223,10 @@
 
             <div class="test-controls">
                 <button id="prev-question" class="btn btn-secondary" disabled>
-                    <i class="fas fa-arrow-left"></i> Anterior
+                    Anterior
                 </button>
                 <button id="next-question" class="btn btn-primary">
-                    Próxima <i class="fas fa-arrow-right"></i>
+                    Próxima
                 </button>
             </div>
         </div>
@@ -278,7 +242,7 @@
 
             <div class="results-content">
                 <div class="chart-container">
-                    <canvas id="results-chart"></canvas>
+                    <canvas id="results-chart" role="img" aria-label="Gráfico de barras com a compatibilidade de cada área; os mesmos valores estão na lista de compatibilidades."></canvas>
                 </div>
 
                 <div class="top-matches">
@@ -295,10 +259,10 @@
 
             <div class="action-buttons">
                 <button id="restart-test" class="btn btn-secondary">
-                    <i class="fas fa-redo"></i> Refazer Teste
+                    Refazer Teste
                 </button>
                 <button id="save-results" class="btn btn-primary">
-                    <i class="fas fa-download"></i> Salvar Resultados
+                    Salvar Resultados
                 </button>
             </div>
         </div>
@@ -320,12 +284,12 @@
                 </div>
 
                 <div class="detail-section">
-                    <h3><i class="fas fa-user-check"></i> Perfil e Atividades</h3>
+                    <h3>Perfil e Atividades</h3>
                     <div id="profile-description" class="detail-content"></div>
                 </div>
 
                 <div class="detail-section">
-                    <h3><i class="fas fa-laptop-code"></i> Linguagens e Tecnologias (2025)</h3>
+                    <h3>Linguagens e Tecnologias (2025)</h3>
                     <div id="tech-description" class="detail-content"></div>
                     
                     <div class="tech-cards" id="tech-cards">
@@ -334,12 +298,12 @@
                 </div>
 
                 <div class="detail-section">
-                    <h3><i class="fas fa-tools"></i> Ferramentas e Metodologias</h3>
+                    <h3>Ferramentas e Metodologias</h3>
                     <div id="tools-description" class="detail-content"></div>
                 </div>
 
                 <div class="detail-section">
-                    <h3><i class="fas fa-graduation-cap"></i> Recursos para Iniciantes</h3>
+                    <h3>Recursos para Iniciantes</h3>
                     <div id="learning-resources" class="detail-content"></div>
                     
                     <div class="resource-links" id="resource-links">
@@ -348,18 +312,20 @@
                 </div>
 
                 <div class="detail-section">
-                    <h3><i class="fas fa-project-diagram"></i> Projeto Prático para Começar</h3>
+                    <h3>Projeto Prático para Começar</h3>
                     <div id="starter-project" class="detail-content"></div>
                 </div>
             </div>
 
             <div class="action-buttons">
                 <button id="back-to-results" class="btn btn-secondary">
-                    <i class="fas fa-arrow-left"></i> Voltar aos Resultados
+                    Voltar aos Resultados
                 </button>
             </div>
         </div>
     </section>
+
+    </main>
 
     <footer>
         <div class="container">
@@ -367,11 +333,11 @@
             <p>Criado para ajudar calouros a encontrar seu caminho na TI</p>
             <p>
                 <a href="https://github.com/Lucasdoreac/teste-vocacional-computacao" target="_blank">
-                    <i class="fab fa-github"></i> Veja no GitHub
+                    Veja no GitHub
                 </a>
                 |
                 <a href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/" target="_blank">
-                    <i class="fas fa-book"></i> Guia Financeiro e Ético para Carreiras
+                    Guia Financeiro e Ético para Carreiras
                 </a>
             </p>
         </div>

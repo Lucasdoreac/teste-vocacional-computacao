@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let userAnswers = [];
     let testResults = null;
     let selectedAreaId = null;
+    let detailOrigin = resultsSection; // seção para onde o "Voltar" do detalhe leva
     
     // Verificar se há respostas salvas no localStorage
     const savedAnswers = localStorage.getItem('vocational_test_answers');
@@ -153,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
      */
     function backToResults() {
         areaDetailSection.classList.add('hidden');
-        resultsSection.classList.remove('hidden');
+        detailOrigin.classList.remove('hidden');
     }
 
     // =========== FUNÇÕES DO TESTE ===========
@@ -164,22 +165,25 @@ document.addEventListener('DOMContentLoaded', function() {
         const question = questions[currentQuestionIndex];
         
         questionContainer.innerHTML = `
-            <h3 class="question-title">${question.question}</h3>
-            <div class="options-grid">
+            <h3 class="question-title" id="question-title">${question.question}</h3>
+            <div class="options-grid" role="radiogroup" aria-labelledby="question-title">
                 ${renderOptions(question)}
             </div>
         `;
         
         // Adicionar event listeners para as opções
         document.querySelectorAll('.option-card').forEach((option, index) => {
-            option.addEventListener('click', () => {
+            // O rótulo marca o rádio; "change" também cobre a escolha pelas setas do teclado.
+            option.querySelector('input').addEventListener('change', () => {
                 selectOption(index);
             });
         });
         
         // Se já houver uma resposta para esta pergunta, selecione-a
         if (userAnswers[currentQuestionIndex] !== undefined) {
-            document.querySelector(`.option-card[data-index="${userAnswers[currentQuestionIndex]}"]`).classList.add('selected');
+            const marcada = document.querySelector(`.option-card[data-index="${userAnswers[currentQuestionIndex]}"]`);
+            marcada.classList.add('selected');
+            marcada.querySelector('input').checked = true;
         }
     }
 
@@ -189,9 +193,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function renderOptions(question) {
         return question.options.map((option, index) => {
             return `
-                <div class="option-card" data-index="${index}">
-                    ${option.text}
-                </div>
+                <label class="option-card" data-index="${index}">
+                    <input type="radio" name="resposta" value="${index}">
+                    <span class="bolha" aria-hidden="true"></span>
+                    <span class="option-text">${option.text}</span>
+                </label>
             `;
         }).join('');
     }
@@ -263,9 +269,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Atualiza o texto do botão "Próxima" / "Ver Resultados"
         if (currentQuestionIndex === questions.length - 1) {
-            nextQuestionBtn.innerHTML = 'Ver Resultados <i class="fas fa-chart-bar"></i>';
+            nextQuestionBtn.textContent = 'Ver Resultados';
         } else {
-            nextQuestionBtn.innerHTML = 'Próxima <i class="fas fa-arrow-right"></i>';
+            nextQuestionBtn.textContent = 'Próxima';
         }
     }
 
@@ -361,8 +367,15 @@ document.addEventListener('DOMContentLoaded', function() {
         // Prepara os dados para o gráfico
         const labels = testResults.significantAreas.map(areaId => areasInfo[areaId].name);
         const data = testResults.significantAreas.map(areaId => Math.round(testResults.normalizedScores[areaId] * 100));
-        const backgroundColors = testResults.significantAreas.map(areaId => areasInfo[areaId].color + '80'); // Add 50% transparency
-        const borderColors = testResults.significantAreas.map(areaId => areasInfo[areaId].color);
+        // Uma série só, uma cor só: a tinta do tema; a área mais compatível leva o carimbo.
+        const tema = getComputedStyle(document.documentElement);
+        const cor = (nome) => tema.getPropertyValue(nome).trim();
+        Chart.defaults.font.family = '"Atkinson Hyperlegible", system-ui, sans-serif';
+        Chart.defaults.font.size = 14;
+        Chart.defaults.color = cor('--apagado');
+        Chart.defaults.borderColor = cor('--linha');
+        const backgroundColors = testResults.significantAreas.map((areaId, i) => i === 0 ? cor('--carimbo') : cor('--tinta'));
+        const borderColors = backgroundColors;
         
         // Cria o gráfico
         window.resultsChart = new Chart(ctx, {
@@ -380,6 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
             options: {
                 indexAxis: 'y',
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: {
                         display: false
@@ -419,17 +433,15 @@ document.addEventListener('DOMContentLoaded', function() {
             const area = areasInfo[areaId];
             const compatibilityPercent = Math.round(testResults.normalizedScores[areaId] * 100);
             
-            const matchItem = document.createElement('div');
+            const matchItem = document.createElement('button');
+            matchItem.type = 'button';
             matchItem.className = 'match-item';
             matchItem.innerHTML = `
-                <div class="match-icon" style="background-color: ${area.color}">
-                    <i class="${area.icon}"></i>
-                </div>
-                <div class="match-details">
-                    <div class="match-title">${area.name}</div>
-                    <div class="match-description">${area.shortDescription}</div>
-                </div>
-                <div class="match-percentage">${compatibilityPercent}%</div>
+                <span class="match-details">
+                    <span class="match-title">${area.name}</span>
+                    <span class="match-description">${area.shortDescription}</span>
+                </span>
+                <span class="match-percentage">${compatibilityPercent}%</span>
             `;
             
             // Adiciona evento de clique para mostrar detalhes da área
@@ -455,12 +467,11 @@ document.addEventListener('DOMContentLoaded', function() {
             const areaElement = document.createElement('div');
             areaElement.className = 'detailed-area';
             areaElement.innerHTML = `
-                <h3>${area.name} <span class="compatibility-badge" 
-                    style="background-color: ${area.color}">${compatibilityPercent}%</span>
+                <h3>${area.name} <span class="compatibility-badge">${compatibilityPercent}%</span>
                 </h3>
                 <p>${area.fullDescription}</p>
-                <button class="btn btn-secondary view-details-btn" data-area="${areaId}">
-                    <i class="fas fa-info-circle"></i> Ver detalhes e recursos
+                <button type="button" class="btn btn-secondary view-details-btn" data-area="${areaId}">
+                    Ver detalhes e recursos
                 </button>
             `;
             
@@ -504,8 +515,10 @@ document.addEventListener('DOMContentLoaded', function() {
         // Renderiza os links de recursos
         renderResourceLinks(area.resources);
         
-        // Mostra a seção de detalhes da área
+        // Mostra a seção de detalhes da área, lembrando de onde o usuário veio
+        detailOrigin = areasOverviewSection.classList.contains('hidden') ? resultsSection : areasOverviewSection;
         resultsSection.classList.add('hidden');
+        areasOverviewSection.classList.add('hidden');
         areaDetailSection.classList.remove('hidden');
         
         // Scroll para o topo da página
@@ -526,7 +539,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const popWidth = tech.popularity + '%';
             
             techCard.innerHTML = `
-                <h4><i class="${tech.icon}"></i> ${tech.name} ${tech.isHot ? '<span class="hot-badge">HOT</span>' : ''}</h4>
+                <h4>${tech.name} ${tech.isHot ? '<span class="hot-badge">HOT</span>' : ''}</h4>
                 <p>${tech.description}</p>
                 <div class="tech-popularity">
                     <span>Popularidade:</span>
@@ -553,7 +566,6 @@ document.addEventListener('DOMContentLoaded', function() {
             resourceLink.target = '_blank';
             
             resourceLink.innerHTML = `
-                <i class="${resource.icon}"></i>
                 <div class="resource-link-content">
                     <h4>${resource.name}</h4>
                     <p>${resource.description}</p>
@@ -656,6 +668,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // Salva o PDF
         doc.save('Resultado_Teste_Vocacional_CC.pdf');
     }
+
+    // O gráfico lê as cores do tema; refaz quando o sistema troca entre claro e escuro.
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (testResults && !resultsSection.classList.contains('hidden')) createResultsChart();
+    });
 
     // =========== INICIALIZAÇÃO ===========
     // Se já tivermos resultados, mostrar a seção de resultados
