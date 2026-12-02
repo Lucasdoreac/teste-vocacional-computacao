@@ -105,4 +105,4 @@ Para sugestões, dúvidas ou feedback, abra uma [issue](https://github.com/Lucas
 
 ---
 
-Desenvolvido com ❤️ para apoiar calouros no início de sua jornada em TI.
+Feito para apoiar quem está começando um curso de computação.
