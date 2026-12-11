@@ -81,24 +81,36 @@ header .tagline { margin: 0; color: var(--apagado); font-size: 1.125rem; }
 .additional-resources { border-left: 3px solid var(--marca); padding-left: 1.25rem; color: var(--apagado); }
 .additional-resources p { margin: 0 0 .35rem; }
 .additional-resources a { font-weight: 700; }
-.intro-image svg { display: block; width: 100%; height: auto; }
-
-/* a ilustração usa as cores do tema */
-.mapa .folha { fill: none; stroke: var(--linha); stroke-width: 1.5; stroke-dasharray: 6 5; }
-.mapa text { font-family: var(--texto); font-size: 12px; fill: var(--tinta); paint-order: stroke; stroke: var(--papel); stroke-width: 4px; stroke-linejoin: round; }
-.mapa .sigla, .mapa .codigo { stroke: none; }
-.mapa .titulo { font: 700 22px var(--titulo); fill: var(--tinta); }
-.mapa .nota { font-size: 14px; fill: var(--apagado); }
-.mapa .trilhas path { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
-.mapa .trilhas .fina { stroke: var(--apagado); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.mapa .base { fill: var(--tinta); }
-.mapa .tela { fill: var(--marca); }
-.mapa .codigo { font: 700 18px var(--texto); fill: var(--tinta); }
-.mapa .no circle { fill: var(--papel); stroke: var(--tinta); stroke-width: 2.5; }
-.mapa .no.cheio circle { fill: var(--tinta); }
-.mapa .no.menor circle { fill: var(--carimbo); stroke: none; }
-.mapa .no.menor text { font-size: 11px; fill: var(--apagado); }
-.mapa .sigla { font-weight: 700; }
+/* Guia das áreas e de suas tecnologias. */
+.mapa {
+  margin: 0;
+  padding: 1rem clamp(.875rem, 2vw, 1.5rem) 1.25rem;
+  border-top: .25rem solid var(--carimbo);
+  background: var(--folha);
+  color: var(--tinta);
+  font: 1rem/1.35 var(--texto);
+}
+.mapa figcaption {
+  font: 760 2rem/1.04 var(--titulo);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.mapa h3 {
+  margin: 1.25rem 0 .25rem;
+  color: var(--carimbo);
+  font: 680 1.25rem/1.2 var(--titulo);
+}
+.mapa dl, .mapa dd { margin: 0; }
+.mapa dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .1rem .75rem;
+  padding: .35rem 0;
+  border-top: 1px solid var(--linha);
+}
+.mapa dd { color: var(--apagado); font-size: .875rem; }
 
 /* ---- botões ---- */
 .action-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
